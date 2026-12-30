@@ -37,3 +37,6 @@ jobs:
       - name: Run Playwright tests
         working-directory: fs-pokedex
         run: npm run test:e2e
+
+      - name: Trigger deployment
+        run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
