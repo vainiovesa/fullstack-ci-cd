@@ -17,5 +17,5 @@ jobs:
         run: echo "$COMMIT_MESSAGES_STRING" && echo "$COMMIT_MESSAGES_CONTAIN_SKIP"
 
       - name: skip works
-        if: ${{ contains(join(github.event.commits.*.message), '#skip') }}
+        if: ${{ github.event_name == 'push' && contains(join(github.event.commits.*.message), '#skip') }}
         run: echo 'skip'
