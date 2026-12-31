@@ -17,3 +17,5 @@ Start by running `npm install` inside the project folder
 This section was added in exercise 13.
 
 This line was added in exercise 14.
+
+This line was added in exercise 16
