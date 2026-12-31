@@ -12,11 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: test skip
         env:
-          COMMIT_MESSAGES_STRING: ${{ join(github.event.commits.*.message, ' ') }}
-          COMMIT_MESSAGES_CONTAIN_SKIP: ${{ contains(join(github.event.commits.*.message, ' '), '#skip') }}
-        run: echo "$COMMIT_MESSAGES_STRING"
-        run: echo "$COMMIT_MESSAGES_CONTAIN_SKIP"
+          COMMIT_MESSAGES_STRING: ${{ join(github.event.commits.*.message) }}
+          COMMIT_MESSAGES_CONTAIN_SKIP: ${{ contains(join(github.event.commits.*.message), '#skip') }}
+        run: echo "$COMMIT_MESSAGES_STRING" && echo "$COMMIT_MESSAGES_CONTAIN_SKIP"
 
       - name: skip works
-        if: ${{ contains(join(github.event.commits.*.message, ' '), '#skip') }}
+        if: ${{ contains(join(github.event.commits.*.message), '#skip') }}
         run: echo 'skip'
