@@ -6,13 +6,6 @@ import ErrorMessage from './ErrorMessage'
 import PokemonPage from './PokemonPage'
 import PokemonList from './PokemonList'
 
-const TestElement = () => {
-  // eslint-disable-next-line
-  throw "error..."
-  // eslint-disable-next-line
-  return <></>
-}
-
 const mapResults = (({ results }) => results.map(({ url, name }) => ({
   url,
   name,
@@ -42,7 +35,6 @@ const App = () => {
   return (
     <Routes>
       <Route exact path="/" element={<PokemonList pokemonList={pokemonList} />} />
-      <Route exact path="/test" element={<TestElement />} />
       <Route exact path="/pokemon/:name" element={
         <PokemonPage pokemonList={pokemonList} previous={previous} next={next} />
       } />
