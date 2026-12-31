@@ -46,16 +46,7 @@ jobs:
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
 
       - uses: sarisia/actions-status-discord@v1
-        if: ${{ github.event_name == 'push' && success() }}
-        with:
-          webhook: ${{ secrets.DISCORD_WEBHOOK }}
-          nodetail: true
-          title: "Build success"
-          description: |
-            Version `${{ github.event.release.tag_name }}`
-
-      - uses: sarisia/actions-status-discord@v1
-        if: ${{ github.event_name != 'push' && success() }}
+        if: ${{ success() }}
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           nodetail: true
